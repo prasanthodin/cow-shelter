@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>A shelter for 20 cows: early design</title>
+<meta name="description" content="Early design for a small dairy farm. Turn it round in 3D, see it in heavy rain, and read how it works.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 15 16 6l14 9' fill='none' stroke='%2317633f' stroke-width='4'/%3E%3Cpath d='M6 16v10h20V16' fill='none' stroke='%23f7b731' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header class="top wrap">
+  <h1>A shelter where 20 cows are never tied</h1>
+  <p>A design for a small dairy farm on 25 cents of land in Tamil Nadu. The cows choose when to rest, eat, drink and walk outside.</p>
+</header>
+
+<main>
+<section class="stage" id="farm" aria-label="The farm in 3D">
+  <div class="view" id="view">
+    <img id="poster" src="pictures/farm-1360.webp" srcset="pictures/farm-720.webp 720w, pictures/farm-1360.webp 1360w" sizes="(min-width:1400px) 1360px, (min-width:700px) 100vw, 178vw" width="1360" height="765" alt="The farm from above: a long open shed with a light roof, a red earth yard with two trees, a calf shelter, lawns and a hedge all round.">
+    <button class="start" id="start" type="button">Look around in 3D</button>
+    <p class="status" id="status" role="status" hidden></p>
+    <button class="expand" id="expand" type="button" hidden>Fill the screen</button>
+    <div class="zoom" id="zoom" hidden><button type="button" data-zoom="0.8" aria-label="Move closer">+</button><button type="button" data-zoom="1.25" aria-label="Move back">−</button></div>
+  </div>
+  <div class="trim">
+    <div class="controls">
+      <div class="set views" role="group" aria-label="Where to look from">
+        <button type="button" data-view="farm" aria-pressed="true">Whole farm</button>
+        <button type="button" data-view="inside" aria-pressed="false">Inside</button>
+        <button type="button" data-view="yard" aria-pressed="false">Yard</button>
+        <button type="button" data-view="gate" aria-pressed="false">Main gate</button>
+        <button type="button" data-view="above" aria-pressed="false">From above</button>
+      </div>
+      <div class="row"><div class="set" role="group" aria-label="Weather">
+        <button type="button" data-rain="0" aria-pressed="true">Dry day</button>
+        <button type="button" data-rain="1" aria-pressed="false">Heavy rain</button>
+      </div>
+      <div class="set"><button type="button" id="roof" aria-pressed="false">Lift off the roof</button></div></div>
+    </div>
+  </div>
+  <p class="hint wrap">The 3D farm is a lighter copy of the full model, so it looks simpler than the pictures. Drag sideways to turn it.</p>
+</section>
+
+<p class="notice wrap"><strong>This is an early design.</strong> No engineer has checked it yet, so nobody should build from it.</p>
+
+<section class="wrap" aria-labelledby="parts-h">
+  <h2 id="parts-h">What is on the farm</h2>
+  <div class="parts">
+    <article><h3>Beds</h3><p>20 beds with rubber mats, one for every cow. Each is 1.2 m wide and 2.4 m long. Cows walk in and out as they like.</p><button type="button" data-view="beds">Show the beds in 3D</button></article>
+    <article><h3>Feed and water</h3><p>Feed is tipped from a lane outside, so nobody carries it through the cows. All 20 can eat at the same time, though it is a close fit. Two troughs fill themselves.</p><button type="button" data-view="feed">Show the feed table in 3D</button></article>
+    <article><h3>Yard</h3><p>An open yard of red earth next to the shed, with two shade trees. A roofed strip runs along the shed, so cows can stand outside in the shade.</p><button type="button" data-view="yard">Show the yard in 3D</button></article>
+    <article><h3>Milking</h3><p>Four cows are milked at a time, beside a closed, easy-to-wash milk room.</p><button type="button" data-view="milking">Show the milking bay in 3D</button></article>
+    <article><h3>Calves and sick cows</h3><p>A shelter and grass run for 8 calves. There is one pen for calving and another for sick or new cows, away from the herd.</p><button type="button" data-view="calves">Show the calf shelter in 3D</button></article>
+    <article><h3>Manure</h3><p>Dung goes to two compost bays. Dirty water goes to covered tanks, never to the road. Manure leaves by its own gate, so it does not cross the milk and feed route.</p><button type="button" data-view="manure">Show the manure area in 3D</button></article>
+  </div>
+</section>
+
+<section class="wrap pair" aria-labelledby="cool-h">
+  <figure class="wide"><img src="pictures/inside-1360.webp" srcset="pictures/inside-720.webp 720w, pictures/inside-1360.webp 1360w" sizes="(min-width:1000px) 740px, 100vw" width="1360" height="765" loading="lazy" alt="Inside the shed: cows lying on mats on one side and eating at the feed table on the other, under a high open roof."></figure>
+  <div><h2 id="cool-h">Cool in the heat</h2><p>Hot cows give less milk. The shed is open on its sides and 3.6 m high at the edge. Hot air leaves through a gap along the top of the roof, and four fans blow over the beds.</p><p>The shed runs east to west, so the beds stay in shade at midday.</p></div>
+</section>
+
+<section class="storm" aria-labelledby="rain-h"><div class="wrap pair flip">
+  <figure class="wide"><img src="pictures/rain-1360.webp" srcset="pictures/rain-720.webp 720w, pictures/rain-1360.webp 1360w" sizes="(min-width:1000px) 740px, 100vw" width="1360" height="765" loading="lazy" alt="The shed in heavy rain with its cloth curtains rolled down on every side."></figure>
+  <div><h2 id="rain-h">When rain comes with strong wind</h2><p>Strong cloth curtains roll down by hand winch on the open sides. The side facing the wind closes first.</p><p>With every curtain down, all 20 beds, the feed and one water trough are still inside. Small gaps at the top and bottom, and the open roof ridge, keep air moving.</p><p>The shed floor is raised 30 cm above the ground.</p><button type="button" data-view="back" data-rain="1">Lower the curtains in 3D</button></div>
+</div></section>
+
+<section class="wrap" aria-labelledby="milk-h">
+  <h2 id="milk-h">How milking works</h2>
+  <p class="lead">Cows move one way only. Milked cows never mix with cows still waiting.</p>
+  <ol class="steps">
+    <li>Cows wait on the roofed strip beside the beds.</li>
+    <li>Four cows walk into the milking bay.</li>
+    <li>They eat while they are milked.</li>
+    <li>They leave on the other side, to fresh feed and water.</li>
+    <li>After the last group, the gate opens and the herd is free again.</li>
+  </ol>
+</section>
+
+<section class="wrap" aria-labelledby="plan-h">
+  <h2 id="plan-h">Floor plan</h2>
+  <p class="lead">The plot is a square, 31.8 m on each side. North is at the top and the road is on the right. The main shed is 22.5 m long and 8.4 m wide.</p>
+  <figure><svg class="simple" viewBox="0 0 342 322" role="img" aria-label="Simple floor plan. Feed lane along the top, then the shed with beds, milking and milk room, then the yard. Pens, rain garden, tanks and compost along the bottom. Calves on the right. Two gates open to the road on the right."><rect x="2" y="2" width="318" height="318" fill="#cfe3b4"/><rect x="322" y="2" width="18" height="318" fill="#b9bdc0"/><rect x="25" y="5" width="287" height="29.5" fill="#ecdcc0"/><rect x="258" y="34" width="54" height="94" fill="#e2ddd4"/><rect x="30" y="34.5" width="195" height="8.5" fill="#f0cf6a"/><rect x="30" y="43" width="225" height="84" fill="#e6e8e6"/><rect x="60" y="79" width="120" height="48" fill="#a9bccb"/><rect x="180" y="43" width="45" height="84" fill="#d3dde4"/><rect x="225" y="91" width="30" height="36" fill="#ffffff"/><rect x="225" y="43" width="30" height="48" fill="#f1e9d3"/><rect x="30" y="127" width="168" height="24" fill="#cfcac1"/><path d="M30 151h168v63h-22v26H30z" fill="#d99a6c"/><rect x="252" y="146" width="45" height="33" fill="#f2dfae"/><rect x="252" y="179" width="45" height="35" fill="#b5d98f"/><rect x="199" y="222" width="113" height="41" fill="#d8d3cb"/><rect x="246" y="267" width="60" height="35" fill="#b98d5e"/><rect x="30" y="246" width="60" height="48" fill="#f2dfae"/><path d="M60 246v48" stroke="#172a3a" stroke-width=".8"/><rect x="93" y="246" width="80" height="48" fill="#a8cf9a"/><rect x="178" y="222" width="29" height="72" fill="#9fb9c4"/><rect x="30" y="43" width="225" height="84" fill="none" stroke="#17633f" stroke-width="2.5"/><rect x="316" y="26" width="6" height="36" fill="#17633f"/><rect x="316" y="225" width="6" height="36" fill="#c77700"/><text x="140" y="24" font-size="10.5">Feed lane</text><text x="105" y="65" font-size="10.5">Walkway and feed</text><text x="120" y="107" font-size="13">20 beds</text><text x="202" y="82" font-size="10">Milking</text><text x="240" y="107" font-size="9.5">Milk</text><text x="240" y="117.5" font-size="9.5">room</text><text x="240" y="65" font-size="9.5">Feed</text><text x="240" y="75.5" font-size="9.5">store</text><text x="114" y="143" font-size="10.5">Roofed strip</text><text x="100" y="190" font-size="13">Yard</text><text x="274" y="160" font-size="10">Calf</text><text x="274" y="171" font-size="10">shelter</text><text x="274" y="200" font-size="10">Calf run</text><text x="246" y="247" font-size="10.5">Manure yard</text><text x="276" y="288" font-size="10.5">Compost</text><text x="45" y="268" font-size="9.5">Calv-</text><text x="45" y="278.5" font-size="9.5">ing</text><text x="75" y="268" font-size="9.5">Sick</text><text x="75" y="278.5" font-size="9.5">cows</text><text x="133" y="268" font-size="10.5">Rain</text><text x="133" y="279.5" font-size="10.5">garden</text><text x="192.5" y="255" font-size="10">Tanks</text><text x="285" y="78" font-size="10">Store</text><text x="285" y="89" font-size="10">yard</text><text x="327.5" y="150" font-size="11" transform="rotate(90 327.5 150)">Road</text><text x="289" y="48" font-size="9.5">Main gate</text><text x="299" y="247" font-size="9.5">Gate</text></svg><a class="sheet detail" href="pictures/floor-plan.png"><img src="pictures/floor-plan.png" width="1860" height="1800" loading="lazy" alt="Floor plan of the plot: feed lane and shed at the top, yard in the middle, pens, tanks and compost bays at the bottom, calf shelter and two gates on the right."></a>
+  <a class="open" href="pictures/floor-plan.png">Open the full drawing with sizes</a>
+  <figcaption class="detail">Sizes are in metres. The green numbers 1 to 5 show how the cows walk at milking time. G1 to G8 are gates, T1 and T2 are water troughs, and OHT is the 5,000 litre water tank.</figcaption></figure>
+  <h3 class="sub">Cut through the shed</h3>
+  <figure><a class="sheet" href="pictures/side-view.png"><img src="pictures/side-view.png" width="2360" height="1080" loading="lazy" alt="Side view cut through the shed, showing the feed table, two rows of beds back to back, the roofed strip, the curtains and the footings."></a>
+  <figcaption>Cows eat on the left, rest in the middle and go out to the yard on the right. Open the drawing to zoom in.</figcaption></figure>
+</section>
+
+<section class="wrap" aria-labelledby="pics-h">
+  <h2 id="pics-h">More pictures</h2>
+  <div class="pics">
+    <figure><img src="pictures/gate-1360.webp" srcset="pictures/gate-720.webp 720w, pictures/gate-1360.webp 1360w" sizes="(min-width:1000px) 380px, (min-width:700px) 46vw, 100vw" width="1360" height="765" loading="lazy" alt="The main gate seen from the road, with the water tank on its stand and flowers along the fence."><figcaption>Main gate, for milk, feed and people</figcaption></figure>
+    <figure><img src="pictures/cow-1360.webp" srcset="pictures/cow-720.webp 720w, pictures/cow-1360.webp 1360w" sizes="(min-width:1000px) 380px, (min-width:700px) 46vw, 100vw" width="1360" height="765" loading="lazy" alt="A close view of cows resting and standing in the yard."><figcaption>Cows in the yard</figcaption></figure>
+    <figure><img src="pictures/back-1360.webp" srcset="pictures/back-720.webp 720w, pictures/back-1360.webp 1360w" sizes="(min-width:1000px) 380px, (min-width:700px) 46vw, 100vw" width="1360" height="765" loading="lazy" alt="The farm from the back corner, showing the shed, yard trees, hedge and pens."><figcaption>From the back corner</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="ground"><div class="wrap">
+  <h2>Before anyone builds</h2>
+  <ol>
+    <li><strong>Permission.</strong> Ask the pollution control board and the panchayat how far a 20-cow dairy must be from houses and wells. Their answer could stop the project.</li>
+    <li><strong>Land.</strong> Measure the plot, test the soil, and see where water stands after heavy rain.</li>
+    <li><strong>Engineer.</strong> A licensed structural engineer must design the frame, footings and tanks.</li>
+    <li><strong>Prices.</strong> Get three written quotations from local builders.</li>
+  </ol>
+  <p>The pictures and 3D farm are computer drawings, not photographs. Real trees will start small and take some years to grow. Costs are not shown on this page.</p>
+</div></footer>
+<script type="module" src="farm.js"></script>
+</body>
+</html>
